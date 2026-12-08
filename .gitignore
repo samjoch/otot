@@ -1,0 +1,10 @@
+# This folder also holds TOTP secret files: ignore everything except the source.
+/*
+!/.gitignore
+!/Cargo.toml
+!/Cargo.lock
+!/README.md
+!/install.sh
+!/src/
+!/assets/
+!/LICENSE
