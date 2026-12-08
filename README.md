@@ -47,7 +47,13 @@
 curl -fsSL https://raw.githubusercontent.com/samjoch/otot/main/install.sh | sh
 ```
 
-You need Rust's `cargo` (get it from [rustup.rs](https://rustup.rs)). To build from a local copy instead, run `cargo install --path .`.
+This downloads the prebuilt binary for your system (macOS or Linux, Intel or ARM), checks its SHA-256 checksum and puts it in `~/.local/bin`. Set `OTOT_INSTALL_DIR` to install somewhere else, or `OTOT_VERSION=v0.1.0` to pin a version.
+
+Binaries are also on the [releases page](https://github.com/samjoch/otot/releases). To build from source with Rust instead:
+
+```sh
+cargo install --git https://github.com/samjoch/otot
+```
 
 ## Add an account
 
@@ -105,6 +111,14 @@ Secrets are stored unencrypted, so anyone who can read the folder can generate y
 
 ```sh
 cargo test   # includes the RFC 6238 test vectors
+```
+
+## Releasing
+
+Push a version tag and GitHub Actions builds and uploads the binaries:
+
+```sh
+git tag v0.1.0 && git push origin v0.1.0
 ```
 
 ## License
